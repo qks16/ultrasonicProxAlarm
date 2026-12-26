@@ -113,9 +113,8 @@ one after another in `loop()`, so their delays add up:
 | Step | Approximate blocking time |
 |---|---|
 | `readSensor()` | Echo round-trip time, limited by a 30 ms timeout |
-| Display update | A few milliseconds |
 | `alertSystem()` (alert) | 1000 ms (two 500 ms tones) |
-| `delay(DELAY)` (normal reading) | 1000 ms |
+| system update delay | 1000 ms |
 
 As a result, the system takes a new reading only about once per second.
 An object that enters and leaves the alert zone between readings can be

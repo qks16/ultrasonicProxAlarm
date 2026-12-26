@@ -18,6 +18,9 @@ ultra-sonic sensor circuit (HC-SR04):
 // include the library code:
 #include <LiquidCrystal.h>
 
+//define delay at which the system updates before headers
+#define DELAY 1000
+
 //include header files
 #include "sensor.h"
 #include "alarm.h"
@@ -57,6 +60,8 @@ void loop() {
 
   if (sensorVal == 0) {
     lcd.print("Out of range    ");
+    delay(DELAY);                     // easier to read, less flicker
+    noTone(SPEAKER)
   } else {
     float distanceCm = sensorVal * 0.0343 / 2.0;;
     lcd.print(distanceCm, 1);
@@ -66,7 +71,7 @@ void loop() {
       alertSystem();
     } else {
       lcd.print("         ");
-      delay(DELAY);                     // easier to read, less flicker
+      delay(DELAY);    
       noTone(SPEAKER);
     }
   }

@@ -1,6 +1,3 @@
-//define delay at which the system updates
-#define DELAY 1000
-
 //define constants and pins
 const uint8_t TRIG_PIN = 9;
 const uint8_t ECHO_PIN = 10;

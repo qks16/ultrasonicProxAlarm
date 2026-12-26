@@ -47,7 +47,7 @@ An Arduino Nano project that measures distance with an HC-SR04 ultrasonic sensor
 | File | Purpose |
 |---|---|
 | `ultrasonicProxAlarm.ino` | Setup, main loop, LCD output, alert threshold |
-| `sensor.h` | Sensor pins, update delay, trigger and echo timing |
+| `sensor.h` | Sensor pins, trigger and echo timing |
 | `alarm.h` | Buzzer pin, note frequencies, alarm tones |
 
 ## Getting Started
@@ -105,7 +105,32 @@ $$T = \frac{1}{f} \quad\Rightarrow\quad T_{C5} \approx 1.91\ ms,\quad T_{C4} \ap
 
 ## Known Limitations and Future Improvements
 
-- The buzzer can keep sounding if the reading goes from alert to `Out of range`, because that branch never calls `noTone()`.
-- After leaving the alert zone, the last tone continues for about 1 second, since `noTone()` runs after `delay()`.
+### Combined blocking delays
+
+Reading the sensor, sounding the alarm and updating the display all run
+one after another in `loop()`, so their delays add up:
+
+| Step | Approximate blocking time |
+|---|---|
+| `readSensor()` | Echo round-trip time, limited by a 30 ms timeout |
+| Display update | A few milliseconds |
+| `alertSystem()` (alert) | 1000 ms (two 500 ms tones) |
+| `delay(DELAY)` (normal reading) | 1000 ms |
+
+As a result, the system takes a new reading only about once per second.
+An object that enters and leaves the alert zone between readings can be
+missed, and the display can't update while the alarm is playing.
+
+**Planned fix:** I plan to separate these into independent tasks using a
+real-time operating system (RTOS), such as FreeRTOS:
+
+- **Sensor task:** reads the distance at a fixed rate and shares the result
+- **Alarm task:** plays the tones when the distance is below the threshold
+- **Display task:** updates the LCD with the latest reading
+
+Each task will use `vTaskDelay()` instead of `delay()`, so one task can run
+while another is waiting.
+
+### Other issues
+
 - `delay()` blocks the program. Timing with `millis()` would make it more responsive.
-- `alarm.h` relies on `DELAY` from `sensor.h`, so the include order matters.

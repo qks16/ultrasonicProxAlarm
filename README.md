@@ -29,7 +29,7 @@ An Arduino Nano project that measures distance with an HC-SR04 ultrasonic sensor
 
 ## Wiring
 
-![Circuit schematic](media/schematic.png)
+![Circuit schematic](media/schematic2.png)
 
 | Component pin | Connects to |
 |---|---|
@@ -46,14 +46,14 @@ An Arduino Nano project that measures distance with an HC-SR04 ultrasonic sensor
 
 | File | Purpose |
 |---|---|
-| `ultasonicProxAlarm.ino` | Setup, main loop, LCD output, alert threshold |
+| `ultrasonicProxAlarm.ino` | Setup, main loop, LCD output, alert threshold |
 | `sensor.h` | Sensor pins, update delay, trigger and echo timing |
 | `alarm.h` | Buzzer pin, note frequencies, alarm tones |
 
 ## Getting Started
 
 1. Wire the circuit as shown above.
-2. Put all three code files in a folder named `ultasonicProxAlarm` (it must match the `.ino` name).
+2. Put all three code files in a folder named `ultrasonicProxAlarm`.
 3. Open the sketch in the Arduino IDE. `LiquidCrystal` is the only library used.
 4. Select **Arduino Nano**, choose the port, and upload. Some Nano clones need the **Old Bootloader** processor option.
 
